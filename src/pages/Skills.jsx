@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import '../styles/skills.css'
 
 const skillGroups = [
@@ -8,32 +9,35 @@ const skillGroups = [
 ]
 
 const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
-const compactPositions = [[166, 166], [474, 318], [166, 504], [474, 654]]
+const compactPositions = [[170, 170], [470, 318], [170, 504], [470, 650]]
+const hubRadius = 64
+const expandedHubRadius = hubRadius * 1.2
+const leafRadius = 38 * 1.1
+const orbit = 124
 
 function labelLines(label) {
     const words = label.split(' ')
     return label.length > 12 && words.length > 1 ? words : [label]
 }
 
-function SkillStar({ name, items, position }) {
-    const orbit = 124
+function Hub({ name, expanded = false }) {
+    return (
+        <>
+            <circle r={expanded ? expandedHubRadius : hubRadius} />
+            <text textAnchor="middle" dominantBaseline="central"
+                style={{ fontSize: expanded ? 19.2 : 16 }}>{name}</text>
+        </>
+    )
+}
+
+function ExpandedStar({ name, items, position }) {
     const nodes = items.map((item, index) => {
         const angle = -Math.PI / 2 + index * 2 * Math.PI / items.length
         return { item, x: orbit * Math.cos(angle), y: orbit * Math.sin(angle) }
     })
-
     return (
-        <g
-            className="skill-star"
-            transform={`translate(${position[0]} ${position[1]})`}
-            role="img"
-            tabIndex={0}
-            aria-label={name + ': ' + items.join(', ')}
-            onPointerDown={(event) => {
-                if (event.pointerType === 'touch') event.currentTarget.focus()
-            }}
-        >
-            <g className="skill-star-spokes" aria-hidden="true">
+        <g transform={`translate(${position[0]} ${position[1]})`}>
+            <g className="skill-star-spokes">
                 {nodes.map(({ item, x, y }) => (
                     <line key={item} x1="0" y1="0" x2={x} y2={y} />
                 ))}
@@ -41,21 +45,18 @@ function SkillStar({ name, items, position }) {
                     const lines = labelLines(item)
                     return (
                         <g key={item} className="skill-star-leaf" transform={`translate(${x} ${y})`}>
-                            <circle r="38" />
+                            <circle r={leafRadius} />
                             <text textAnchor="middle">
                                 {lines.map((line, index) => (
-                                    <tspan key={line} x="0" y={4 + (index - (lines.length - 1) / 2) * 13}>
-                                        {line}
-                                    </tspan>
+                                    <tspan key={line} x="0" y={4.4 + (index - (lines.length - 1) / 2) * 14.3}>{line}</tspan>
                                 ))}
                             </text>
                         </g>
                     )
                 })}
             </g>
-            <g className="skill-star-hub" aria-hidden="true">
-                <circle r="64" />
-                <text textAnchor="middle" dominantBaseline="central">{name}</text>
+            <g className="skill-star-hub skill-star-hub-expanded">
+                <Hub name={name} expanded />
             </g>
         </g>
     )
@@ -63,17 +64,46 @@ function SkillStar({ name, items, position }) {
 
 function SkillCanvas({ compact = false }) {
     const positions = compact ? compactPositions : desktopPositions
+    const viewBox = compact ? '0 0 640 820' : '0 0 1200 540'
+    const [hovered, setHovered] = useState(null)
+    const [focused, setFocused] = useState(null)
+    const active = hovered ?? focused
     return (
-        <svg
-            className={`skills-canvas ${compact ? 'skills-canvas-compact' : 'skills-canvas-wide'}`}
-            viewBox={compact ? '0 0 640 820' : '0 0 1200 540'}
-            aria-label="Technical skill categories"
-            role="group"
-        >
-            {skillGroups.map((group, index) => (
-                <SkillStar key={group.name} {...group} position={positions[index]} />
-            ))}
-        </svg>
+        <div className={`skills-canvas ${compact ? 'skills-canvas-compact' : 'skills-canvas-wide'}`}>
+            <svg className="skills-base-layer" viewBox={viewBox} role="group" aria-label="Technical skill categories">
+                {skillGroups.map((group, index) => (
+                    <g key={group.name}
+                        className="skill-star-hub"
+                        transform={`translate(${positions[index][0]} ${positions[index][1]})`}
+                        tabIndex={0}
+                        role="img"
+                        aria-label={group.name + ': ' + group.items.join(', ')}
+                        onPointerEnter={(event) => {
+                            if (event.pointerType !== 'touch') setHovered(index)
+                        }}
+                        onPointerLeave={() => setHovered(null)}
+                        onFocus={(event) => {
+                            if (event.currentTarget.matches(':focus-visible')) setFocused(index)
+                        }}
+                        onBlur={() => setFocused(null)}
+                        onPointerDown={(event) => {
+                            if (event.pointerType === 'touch') {
+                                event.currentTarget.focus()
+                                setFocused(index)
+                            }
+                        }}
+                    >
+                        <Hub name={group.name} />
+                        <circle className="skill-star-hit" r={active === index ? expandedHubRadius : hubRadius} />
+                    </g>
+                ))}
+            </svg>
+            <svg className="skills-active-layer" viewBox={viewBox} aria-hidden="true">
+                {active !== null && (
+                    <ExpandedStar key={active} {...skillGroups[active]} position={positions[active]} />
+                )}
+            </svg>
+        </div>
     )
 }
 

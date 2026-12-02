@@ -1,4 +1,4 @@
-/* A single viewport-fitted canvas of staggered category hubs. */
+/* A viewport-fitted canvas with a foreground layer for the active star. */
 .main-content:has(.skills-page) {
     min-width: 0;
     min-height: 0;
@@ -33,7 +33,8 @@
 }
 
 .skills-canvas {
-    display: block;
+    position: relative;
+    isolation: isolate;
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -43,27 +44,49 @@
     display: none;
 }
 
-.skill-star {
-    outline: none;
+.skills-base-layer,
+.skills-active-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.skills-base-layer { z-index: 1; }
+.skills-active-layer { z-index: 5; pointer-events: none; }
+
+.skill-star-hub { outline: none; cursor: default; }
+
+.skill-star-hub circle {
+    fill: #1e1e24;
+    stroke: #a8a8cc;
+    stroke-width: 1.5;
+}
+
+.skill-star-hub circle.skill-star-hit {
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
+}
+
+.skill-star-hub text {
+    fill: #ededff;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.skill-star-hub-expanded circle {
+    fill: #30303f;
+    stroke: #eeeeff;
 }
 
 .skill-star-spokes {
-    opacity: 0;
-    transform: scale(0.55);
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 240ms ease;
+    animation: reveal-spokes 220ms ease-out both;
 }
 
-.skill-star:focus-visible .skill-star-spokes {
-    opacity: 1;
-    transform: scale(1);
-}
-
-@media (hover: hover) {
-    .skill-star:has(.skill-star-hub:hover) .skill-star-spokes {
-        opacity: 1;
-        transform: scale(1);
-    }
+.skill-star-hub-expanded {
+    animation: grow-hub 180ms ease-out both;
 }
 
 .skill-star-spokes line {
@@ -79,31 +102,17 @@
 
 .skill-star-leaf text {
     fill: #f4f4ff;
-    font-size: 12px;
+    font-size: 13.2px;
 }
 
-.skill-star-hub {
-    cursor: default;
+@keyframes reveal-spokes {
+    from { opacity: 0; transform: scale(0.55); }
+    to { opacity: 1; transform: scale(1); }
 }
 
-.skill-star-hub circle {
-    fill: #1e1e24;
-    stroke: #a8a8cc;
-    stroke-width: 1.5;
-    transition: fill 180ms ease, stroke 180ms ease;
-}
-
-.skill-star-hub text {
-    fill: #ededff;
-    font-size: 16px;
-    font-weight: 600;
-    pointer-events: none;
-}
-
-.skill-star-hub:hover circle,
-.skill-star:focus-visible .skill-star-hub circle {
-    fill: #30303f;
-    stroke: #eeeeff;
+@keyframes grow-hub {
+    from { transform: scale(0.833333); }
+    to { transform: scale(1); }
 }
 
 @container (max-aspect-ratio: 1/1) {
@@ -117,16 +126,7 @@
     }
 }
 
-@media (hover: none) {
-    .skill-star:focus .skill-star-spokes {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .skill-star-spokes,
-    .skill-star-hub circle {
-        transition: none;
-    }
+    .skill-star-hub-expanded { animation: none; }
 }
