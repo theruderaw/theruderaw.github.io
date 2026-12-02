@@ -5,7 +5,7 @@ const skillGroups = [
     { name: 'Languages', items: ['Go', 'Rust', 'Python', 'JavaScript', 'SQL', 'Bash'] },
     { name: 'Technologies', items: ['PostgreSQL', 'QUIC', 'FastAPI', 'React', 'TLS/PKI', 'MCP'] },
     { name: 'Infrastructure', items: ['Linux', 'Docker', 'Git', 'Deployment Engineering', 'CI/CD', 'DNS & Networking'] },
-    { name: 'Skills', items: ['Systems Programming', 'Distributed Systems', 'Database Engineering', 'Protocol Design', 'Embedded Systems', 'Technical Leadership'] }
+    { name: 'Skills', items: ['Technical Leadership', 'Communication', 'Documentation-Oriented Development', 'Distributed Engineering', 'Protocol Design', 'Embedded Systems'], split: true }
 ]
 
 const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
@@ -16,11 +16,23 @@ const leafRadius = 38 * 1.1
 const orbit = expandedHubRadius + leafRadius + 4 * (124 - expandedHubRadius - leafRadius)
 
 function labelLines(label) {
+    if (label === 'Documentation-Oriented Development') return ['Documentation', 'Oriented', 'Development']
     const words = label.split(' ')
     return label.length > 12 && words.length > 1 ? words : [label]
 }
 
-function Hub({ name, expanded = false }) {
+function Hub({ name, expanded = false, split = false }) {
+    if (expanded && split) {
+        const r = expandedHubRadius
+        return (
+            <>
+                <path className="skill-half skill-soft" d={`M 0 -${r} A ${r} ${r} 0 0 0 0 ${r} Z`} />
+                <path className="skill-half skill-hard" d={`M 0 -${r} A ${r} ${r} 0 0 1 0 ${r} Z`} />
+                <text x={-r / 2} textAnchor="middle" dominantBaseline="central" fontSize="16">Soft</text>
+                <text x={r / 2} textAnchor="middle" dominantBaseline="central" fontSize="16">Hard</text>
+            </>
+        )
+    }
     return (
         <>
             <circle r={expanded ? expandedHubRadius : hubRadius} />
@@ -30,25 +42,28 @@ function Hub({ name, expanded = false }) {
     )
 }
 
-function ExpandedStar({ name, items, position }) {
+function ExpandedStar({ name, items, position, split = false }) {
     const nodes = items.map((item, index) => {
-        const angle = -Math.PI / 2 + index * 2 * Math.PI / items.length
-        return { item, x: orbit * Math.cos(angle), y: orbit * Math.sin(angle) }
+        const angle = split
+            ? (index < 3 ? 120 + index * 60 : -60 + (index - 3) * 60) * Math.PI / 180
+            : -Math.PI / 2 + index * 2 * Math.PI / items.length
+        const kind = split ? (index < 3 ? 'skill-soft' : 'skill-hard') : ''
+        return { item, kind, x: orbit * Math.cos(angle), y: orbit * Math.sin(angle) }
     })
     return (
         <g transform={`translate(${position[0]} ${position[1]})`}>
             <g className="skill-star-spokes">
-                {nodes.map(({ item, x, y }) => (
-                    <line key={item} x1="0" y1="0" x2={x} y2={y} />
+                {nodes.map(({ item, kind, x, y }) => (
+                    <line key={item} className={kind} x1="0" y1="0" x2={x} y2={y} />
                 ))}
-                {nodes.map(({ item, x, y }) => {
+                {nodes.map(({ item, kind, x, y }) => {
                     const lines = labelLines(item)
                     return (
-                        <g key={item} className="skill-star-leaf" transform={`translate(${x} ${y})`}>
+                        <g key={item} className={`skill-star-leaf ${kind}`} transform={`translate(${x} ${y})`}>
                             <circle r={leafRadius} />
                             <text textAnchor="middle">
                                 {lines.map((line, index) => (
-                                    <tspan key={line} x="0" y={4.4 + (index - (lines.length - 1) / 2) * 14.3}>{line}</tspan>
+                                    <tspan key={line} x="0" y={4.4 + (index - (lines.length - 1) / 2) * 14.3} style={line.length > 11 ? { fontSize: 10 } : undefined}>{line}</tspan>
                                 ))}
                             </text>
                         </g>
@@ -56,7 +71,7 @@ function ExpandedStar({ name, items, position }) {
                 })}
             </g>
             <g className="skill-star-hub skill-star-hub-expanded">
-                <Hub name={name} expanded />
+                <Hub name={name} expanded split={split} />
             </g>
         </g>
     )
@@ -77,7 +92,7 @@ function SkillCanvas({ compact = false }) {
                         transform={`translate(${positions[index][0]} ${positions[index][1]})`}
                         tabIndex={0}
                         role="img"
-                        aria-label={group.name + ': ' + group.items.join(', ')}
+                        aria-label={group.split ? 'Skills: soft skills — ' + group.items.slice(0, 3).join(', ') + '; hard skills — ' + group.items.slice(3).join(', ') : group.name + ': ' + group.items.join(', ')}
                         onPointerEnter={(event) => {
                             if (event.pointerType !== 'touch') setHovered(index)
                         }}

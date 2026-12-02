@@ -130,3 +130,36 @@
     .skill-star-spokes,
     .skill-star-hub-expanded { animation: none; }
 }
+
+/* Skills hub: red soft skills, blue hard skills. */
+.skill-half {
+    stroke-width: 1.5;
+}
+
+.skill-half.skill-soft {
+    fill: #802c38;
+    stroke: #f48a96;
+}
+
+.skill-half.skill-hard {
+    fill: #264c87;
+    stroke: #83b8ff;
+}
+
+.skill-star-spokes line.skill-soft {
+    stroke: #f48a96;
+}
+
+.skill-star-spokes line.skill-hard {
+    stroke: #83b8ff;
+}
+
+.skill-star-leaf.skill-soft circle {
+    fill: #54252e;
+    stroke: #f48a96;
+}
+
+.skill-star-leaf.skill-hard circle {
+    fill: #203b62;
+    stroke: #83b8ff;
+}
