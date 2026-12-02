@@ -1,34 +1,57 @@
-/* Independent, hover-revealed skill stars */
+/* Independent circular skill stars, fitted to the viewport */
 .main-content:has(.skills-page) {
     min-width: 0;
-    overflow-y: auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.skills-page {
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .skills-page .page-content-wrapper {
-    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.skills-page .page-header {
+    flex: 0 0 auto;
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    margin-bottom: clamp(0.4rem, 2vh, 1.5rem);
 }
 
 .skills-diagram {
+    flex: 1 1 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: 0.75rem 1rem;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    place-items: center;
+    gap: clamp(0.25rem, 1vh, 0.75rem);
+    width: 100%;
     max-width: 1040px;
+    min-height: 0;
     margin: 0 auto;
+    overflow: hidden;
 }
 
 .skill-star {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
     outline: none;
-    overflow: visible;
+    overflow: hidden;
 }
 
 .skill-star-spokes {
     opacity: 0;
     transform: scale(0.76);
-    transform-origin: 220px 150px;
+    transform-origin: 220px 220px;
     pointer-events: none;
     transition: opacity 180ms ease, transform 220ms ease;
 }
@@ -44,7 +67,7 @@
     stroke-width: 1.25;
 }
 
-.skill-star-leaf rect {
+.skill-star-leaf circle {
     fill: #24242d;
     stroke: #555565;
 }
@@ -58,7 +81,7 @@
     cursor: default;
 }
 
-.skill-star-hub rect {
+.skill-star-hub circle {
     fill: #1e1e24;
     stroke: #a8a8cc;
     stroke-width: 1.5;
@@ -72,16 +95,15 @@
     pointer-events: none;
 }
 
-.skill-star-hub:hover rect,
-.skill-star:focus-visible .skill-star-hub rect {
+.skill-star-hub:hover circle,
+.skill-star:focus-visible .skill-star-hub circle {
     fill: #30303f;
     stroke: #eeeeff;
 }
 
-@container (max-width: 680px) {
-    .skills-diagram {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 480px;
+@media (max-width: 768px) {
+    .main-content:has(.skills-page) {
+        padding: 4rem 0.75rem 0.75rem;
     }
 }
 
@@ -94,7 +116,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .skill-star-spokes,
-    .skill-star-hub rect {
+    .skill-star-hub circle {
         transition: none;
     }
 }

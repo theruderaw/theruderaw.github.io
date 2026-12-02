@@ -7,7 +7,7 @@ const skillGroups = [
     { name: 'Categories', items: ['Backend', 'Distributed Systems', 'Networking', 'Database Engineering', 'Software Architecture'] }
 ]
 
-const center = { x: 220, y: 150 }
+const center = { x: 220, y: 220 }
 
 function labelLines(label) {
     if (label.length <= 16) return [label]
@@ -20,15 +20,15 @@ function SkillStar({ name, items }) {
         const angle = -Math.PI / 2 + index * 2 * Math.PI / items.length
         return {
             item,
-            x: center.x + 158 * Math.cos(angle),
-            y: center.y + 116 * Math.sin(angle)
+            x: center.x + 151 * Math.cos(angle),
+            y: center.y + 151 * Math.sin(angle)
         }
     })
 
     return (
         <svg
             className="skill-star"
-            viewBox="0 0 440 300"
+            viewBox="0 0 440 440"
             tabIndex={0}
             role="img"
             aria-label={name + ': ' + items.join(', ')}
@@ -41,7 +41,7 @@ function SkillStar({ name, items }) {
                     const lines = labelLines(item)
                     return (
                         <g key={item} className="skill-star-leaf" transform={`translate(${x} ${y})`}>
-                            <rect x="-57" y="-21" width="114" height="42" rx="9" />
+                            <circle r="50" />
                             <text textAnchor="middle">
                                 {lines.map((line, index) => (
                                     <tspan key={line} x="0" y={4 + (index - (lines.length - 1) / 2) * 14}>
@@ -54,7 +54,7 @@ function SkillStar({ name, items }) {
                 })}
             </g>
             <g className="skill-star-hub" transform={`translate(${center.x} ${center.y})`} aria-hidden="true">
-                <rect x="-71" y="-28" width="142" height="56" rx="28" />
+                <circle r="65" />
                 <text textAnchor="middle" dominantBaseline="central">{name}</text>
             </g>
         </svg>
