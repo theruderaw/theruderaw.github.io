@@ -5,10 +5,13 @@ export default function About() {
         <section className="page-with-effects">
             <div className="page-content-wrapper">
                 <h1 className="page-header">Rudra Sen Mallik</h1>
-                <p className="page-header-subtitle">Backend Developer & Software Engineer</p>
+                <p className="page-header-subtitle">Software Engineer</p>
                 <h2 className="page-title">Professional Summary</h2>
                 <p>
-                    Detail-oriented Electronics and Communications Engineering graduate specializing in Web Development, Data Analysis, and Software QA. Proven experience building robust backend systems using Python (FastAPI) and PostgreSQL, alongside interactive frontends using ReactJS and Tailwind CSS. Adept at integrating WebSockets, NLP models, and automated workflows to deliver scalable software solutions.
+                    I am a software engineer with a background in Electronics and Communication Engineering. My interests span systems programming, distributed systems, networking, database engineering, and software architecture.
+                </p>
+                <p>
+                    I enjoy understanding how software works at a fundamental level and building systems with an emphasis on correctness, reliability, and simplicity. Outside of my professional work, I explore database internals, network protocols, and self-hosted infrastructure through personal projects.
                 </p>
 
                 {/* Clean, semantic button route link */}
