@@ -13,7 +13,7 @@ const compactPositions = [[170, 170], [470, 318], [170, 504], [470, 650]]
 const hubRadius = 64
 const expandedHubRadius = hubRadius * 1.2
 const leafRadius = 38 * 1.1
-const orbit = 124
+const orbit = expandedHubRadius + leafRadius + 4 * (124 - expandedHubRadius - leafRadius)
 
 function labelLines(label) {
     const words = label.split(' ')
@@ -64,7 +64,7 @@ function ExpandedStar({ name, items, position }) {
 
 function SkillCanvas({ compact = false }) {
     const positions = compact ? compactPositions : desktopPositions
-    const viewBox = compact ? '0 0 640 820' : '0 0 1200 540'
+    const viewBox = compact ? '-16 -16 672 852' : '-16 -16 1232 572'
     const [hovered, setHovered] = useState(null)
     const [focused, setFocused] = useState(null)
     const active = hovered ?? focused
