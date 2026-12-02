@@ -10,9 +10,9 @@ const skillGroups = [
 
 const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
 const compactPositions = [[170, 170], [470, 318], [170, 504], [470, 650]]
-const hubRadius = 64 * 1.1
+const hubRadius = 64 * 1.1 * 1.1
 const expandedHubRadius = hubRadius * 1.2
-const leafRadius = 38 * 1.1 * 1.1
+const leafRadius = 38 * 1.1 * 1.1 * 1.1
 const orbit = expandedHubRadius + leafRadius + 21.6
 
 function labelLines(label) {
