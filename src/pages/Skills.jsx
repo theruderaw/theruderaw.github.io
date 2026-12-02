@@ -1,83 +1,53 @@
-import React, { useState } from 'react'
-import SkillCategory from '../components/SkillCategory'
 import '../styles/skills.css'
 
-const skillCategories = [
+const skillGroups = [
     {
         name: 'Languages',
-        skill_dict: {
-            'Python': 90,
-            'JavaScript': 80,
-            'TypeScript': 75,
-            'SQL (PostgreSQL)': 85
-        }
+        items: ['Go', 'Rust', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'Bash'],
+        position: 'top'
     },
     {
-        name: 'Backend',
-        skill_dict: {
-            'FastAPI': 90,
-            'Node.js': 70,
-            'WebSockets': 80,
-            'REST APIs': 90,
-            'SMTP Workflows': 85
-        }
+        name: 'Technologies',
+        items: ['React', 'FastAPI', 'PostgreSQL', 'Docker', 'Git', 'Linux'],
+        position: 'right'
     },
     {
-        name: 'Frontend',
-        skill_dict: {
-            'ReactJS': 80,
-            'Tailwind CSS': 85,
-            'HTML5': 90,
-            'CSS3': 80,
-            'JavaScript Canvas': 65
-        }
+        name: 'Infrastructure',
+        items: ['GitHub Pages', 'Docker Compose', 'systemd', 'DNS', 'TLS', 'SMTP'],
+        position: 'bottom'
     },
     {
-        name: 'Data Analysis',
-        skill_dict: {
-            'NLP': 75,
-            'Scikit-Learn': 70,
-            'TF-IDF': 80,
-            'Cosine Similarity': 80
-        }
-    },
-    {
-        name: 'Tools',
-        skill_dict: {
-            'Git': 85,
-            'GitHub': 85,
-            'Linux': 80,
-            'Postman': 90
-        }
+        name: 'Categories',
+        items: ['Backend', 'Distributed Systems', 'Networking', 'Database Engineering', 'Software Architecture'],
+        position: 'left'
     }
 ]
 
 export default function Skills() {
-    const [activeCategory, setActiveCategory] = useState(() => {
-        return sessionStorage.getItem('active-skill-category') || 'Languages'
-    })
-
-    const handleActiveChange = (name) => {
-        setActiveCategory(name)
-        sessionStorage.setItem('active-skill-category', name)
-    }
-
     return (
-        <section className="page-with-effects">
-
+        <section className="page-with-effects skills-page">
             <div className="page-content-wrapper">
-                <h2 className="page-header">Technical Skills</h2>
-                <div className="skills-container">
-                    {skillCategories.map((cat) => (
-                        <SkillCategory
-                            key={cat.name}
-                            name={cat.name}
-                            skill_dict={cat.skill_dict}
-                            isOpen={activeCategory === cat.name}
-                            onMouseEnter={() => handleActiveChange(cat.name)}
-                            onClick={() => handleActiveChange(cat.name)}
-                        />
-                    ))}
+                <h1 className="page-header">Technical Skills</h1>
+                <p className="skills-intro">
+                    A high-level view of the tools, systems, and engineering areas I work with.
+                </p>
+                <div className="skills-shell">
+                    <div className="skills-diagram">
+                        <div className="skills-hub">Software Engineer</div>
+                        {skillGroups.map((group) => (
+                            <section
+                                key={group.name}
+                                className={`skills-node skills-node-${group.position}`}
+                            >
+                                <h2>{group.name}</h2>
+                                <ul className="skills-tags">
+                                    {group.items.map((item) => (
+                                        <li key={item} className="skill-tag">{item}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
