@@ -1,130 +1,100 @@
-/* Skills: responsive hub-and-spoke diagram */
+/* Independent, hover-revealed skill stars */
 .main-content:has(.skills-page) {
     min-width: 0;
     overflow-y: auto;
 }
 
-.skills-intro {
-    margin-bottom: 1.5rem;
-    text-align: center;
-    opacity: 0.9;
-}
-
-.skills-shell {
+.skills-page .page-content-wrapper {
     container-type: inline-size;
 }
 
 .skills-diagram {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 140px minmax(0, 1fr);
-    grid-template-rows: 1fr auto 1fr;
-    grid-template-areas:
-        ". top ."
-        "left hub right"
-        ". bottom .";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 1.5rem;
-    max-width: 900px;
+    gap: 0.75rem 1rem;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 0.5rem 0;
-    background:
-        linear-gradient(#555565, #555565) center / 1px 80% no-repeat,
-        linear-gradient(#555565, #555565) center / 80% 1px no-repeat;
 }
 
-.skills-hub {
-    grid-area: hub;
-    display: grid;
-    place-items: center;
-    width: 140px;
-    aspect-ratio: 1;
-    padding: 1rem;
-    border: 1px solid #d8d8ff;
-    border-radius: 50%;
-    background: #1e1e24;
-    color: #d8d8ff;
-    text-align: center;
-    font-weight: 700;
-    box-shadow: 0 0 24px rgba(216, 216, 255, 0.08);
+.skill-star {
+    display: block;
+    width: 100%;
+    height: auto;
+    outline: none;
+    overflow: visible;
 }
 
-.skills-node {
-    position: relative;
-    padding: 1rem;
-    border: 1px solid #494951;
-    border-radius: 12px;
-    background: #1e1e24;
-    text-align: center;
+.skill-star-spokes {
+    opacity: 0;
+    transform: scale(0.76);
+    transform-origin: 220px 150px;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 220ms ease;
 }
 
-.skills-node-top,
-.skills-node-bottom {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: min(100%, 300px);
+.skill-star:has(.skill-star-hub:hover) .skill-star-spokes,
+.skill-star:focus-visible .skill-star-spokes {
+    opacity: 1;
+    transform: scale(1);
 }
 
-.skills-node-top { grid-row: 1; }
-.skills-node-right { grid-area: right; }
-.skills-node-bottom { grid-row: 3; }
-.skills-node-left { grid-area: left; }
-
-.skills-node h2 {
-    margin: 0 0 0.75rem;
-    color: #d8d8ff;
-    font-size: 1.05rem;
+.skill-star-spokes line {
+    stroke: #77778a;
+    stroke-width: 1.25;
 }
 
-.skills-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.45rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.skill-star-leaf rect {
+    fill: #24242d;
+    stroke: #555565;
 }
 
-.skill-tag {
-    padding: 0.3rem 0.65rem;
-    border: 1px solid #41414d;
-    border-radius: 999px;
-    background: #292932;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
+.skill-star-leaf text {
+    fill: #f4f4ff;
+    font-size: 13px;
 }
 
-@container (max-width: 690px) {
-    .skills-diagram {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: auto;
-        grid-template-areas:
-            "hub hub"
-            "top right"
-            "left bottom";
-        align-items: stretch;
-        gap: 1rem;
-        background: none;
-    }
-
-    .skills-hub {
-        justify-self: center;
-        width: 130px;
-    }
-
-    .skills-node-top { grid-area: top; }
-    .skills-node-bottom { grid-area: bottom; }
-
-    .skills-node {
-        width: 100%;
-        justify-self: stretch;
-    }
+.skill-star-hub {
+    cursor: default;
 }
 
-@container (max-width: 420px) {
+.skill-star-hub rect {
+    fill: #1e1e24;
+    stroke: #a8a8cc;
+    stroke-width: 1.5;
+    transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.skill-star-hub text {
+    fill: #ededff;
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.skill-star-hub:hover rect,
+.skill-star:focus-visible .skill-star-hub rect {
+    fill: #30303f;
+    stroke: #eeeeff;
+}
+
+@container (max-width: 680px) {
     .skills-diagram {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "hub" "top" "right" "bottom" "left";
+        max-width: 480px;
+    }
+}
+
+@media (hover: none) {
+    .skill-star:focus .skill-star-spokes {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-star-spokes,
+    .skill-star-hub rect {
+        transition: none;
     }
 }
