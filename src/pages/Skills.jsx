@@ -28,8 +28,8 @@ function Hub({ name, expanded = false, split = false }) {
             <>
                 <path className="skill-half skill-soft" d={`M 0 -${r} A ${r} ${r} 0 0 0 0 ${r} Z`} />
                 <path className="skill-half skill-hard" d={`M 0 -${r} A ${r} ${r} 0 0 1 0 ${r} Z`} />
-                <text x={-r / 2} textAnchor="middle" dominantBaseline="central" fontSize="16">Soft</text>
-                <text x={r / 2} textAnchor="middle" dominantBaseline="central" fontSize="16">Hard</text>
+                <text x={-r / 2} textAnchor="middle" dominantBaseline="central" fontSize="14"><tspan x={-r / 2} dy="-0.5em">Soft</tspan><tspan x={-r / 2} dy="1.2em">Skills</tspan></text>
+                <text x={r / 2} textAnchor="middle" dominantBaseline="central" fontSize="14"><tspan x={r / 2} dy="-0.5em">Hard</tspan><tspan x={r / 2} dy="1.2em">Skills</tspan></text>
             </>
         )
     }
