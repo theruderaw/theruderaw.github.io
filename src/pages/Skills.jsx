@@ -7,44 +7,44 @@ const skillGroups = [
     { name: 'Categories', items: ['Backend', 'Distributed Systems', 'Networking', 'Database Engineering', 'Software Architecture'] }
 ]
 
-const center = { x: 220, y: 220 }
+const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
+const compactPositions = [[166, 166], [474, 318], [166, 504], [474, 654]]
 
 function labelLines(label) {
-    if (label.length <= 16) return [label]
     const words = label.split(' ')
-    return words.length > 1 ? [words[0], words.slice(1).join(' ')] : [label]
+    return label.length > 12 && words.length > 1 ? words : [label]
 }
 
-function SkillStar({ name, items }) {
+function SkillStar({ name, items, position }) {
+    const orbit = 124
     const nodes = items.map((item, index) => {
         const angle = -Math.PI / 2 + index * 2 * Math.PI / items.length
-        return {
-            item,
-            x: center.x + 151 * Math.cos(angle),
-            y: center.y + 151 * Math.sin(angle)
-        }
+        return { item, x: orbit * Math.cos(angle), y: orbit * Math.sin(angle) }
     })
 
     return (
-        <svg
+        <g
             className="skill-star"
-            viewBox="0 0 440 440"
-            tabIndex={0}
+            transform={`translate(${position[0]} ${position[1]})`}
             role="img"
+            tabIndex={0}
             aria-label={name + ': ' + items.join(', ')}
+            onPointerDown={(event) => {
+                if (event.pointerType === 'touch') event.currentTarget.focus()
+            }}
         >
             <g className="skill-star-spokes" aria-hidden="true">
                 {nodes.map(({ item, x, y }) => (
-                    <line key={item} x1={center.x} y1={center.y} x2={x} y2={y} />
+                    <line key={item} x1="0" y1="0" x2={x} y2={y} />
                 ))}
                 {nodes.map(({ item, x, y }) => {
                     const lines = labelLines(item)
                     return (
                         <g key={item} className="skill-star-leaf" transform={`translate(${x} ${y})`}>
-                            <circle r="50" />
+                            <circle r="38" />
                             <text textAnchor="middle">
                                 {lines.map((line, index) => (
-                                    <tspan key={line} x="0" y={4 + (index - (lines.length - 1) / 2) * 14}>
+                                    <tspan key={line} x="0" y={4 + (index - (lines.length - 1) / 2) * 13}>
                                         {line}
                                     </tspan>
                                 ))}
@@ -53,10 +53,26 @@ function SkillStar({ name, items }) {
                     )
                 })}
             </g>
-            <g className="skill-star-hub" transform={`translate(${center.x} ${center.y})`} aria-hidden="true">
-                <circle r="65" />
+            <g className="skill-star-hub" aria-hidden="true">
+                <circle r="64" />
                 <text textAnchor="middle" dominantBaseline="central">{name}</text>
             </g>
+        </g>
+    )
+}
+
+function SkillCanvas({ compact = false }) {
+    const positions = compact ? compactPositions : desktopPositions
+    return (
+        <svg
+            className={`skills-canvas ${compact ? 'skills-canvas-compact' : 'skills-canvas-wide'}`}
+            viewBox={compact ? '0 0 640 820' : '0 0 1200 540'}
+            aria-label="Technical skill categories"
+            role="group"
+        >
+            {skillGroups.map((group, index) => (
+                <SkillStar key={group.name} {...group} position={positions[index]} />
+            ))}
         </svg>
     )
 }
@@ -67,9 +83,8 @@ export default function Skills() {
             <div className="page-content-wrapper">
                 <h1 className="page-header">Technical Skills</h1>
                 <div className="skills-diagram">
-                    {skillGroups.map((group) => (
-                        <SkillStar key={group.name} {...group} />
-                    ))}
+                    <SkillCanvas />
+                    <SkillCanvas compact />
                 </div>
             </div>
         </section>
