@@ -10,10 +10,10 @@ const skillGroups = [
 
 const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
 const compactPositions = [[170, 170], [470, 318], [170, 504], [470, 650]]
-const hubRadius = 64
+const hubRadius = 64 * 1.1
 const expandedHubRadius = hubRadius * 1.2
-const leafRadius = 38 * 1.1
-const orbit = expandedHubRadius + leafRadius + 4 * (124 - expandedHubRadius - leafRadius)
+const leafRadius = 38 * 1.1 * 1.1
+const orbit = expandedHubRadius + leafRadius + 21.6
 
 function labelLines(label) {
     if (label === 'Documentation-Oriented Development') return ['Documentation', 'Oriented', 'Development']
@@ -79,7 +79,7 @@ function ExpandedStar({ name, items, position, split = false }) {
 
 function SkillCanvas({ compact = false }) {
     const positions = compact ? compactPositions : desktopPositions
-    const viewBox = compact ? '-16 -16 672 852' : '-16 -16 1232 572'
+    const viewBox = compact ? '-32 -32 704 884' : '-32 -32 1264 604'
     const [hovered, setHovered] = useState(null)
     const [focused, setFocused] = useState(null)
     const active = hovered ?? focused
