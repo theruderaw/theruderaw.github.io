@@ -2,10 +2,10 @@ import { useState } from 'react'
 import '../styles/skills.css'
 
 const skillGroups = [
-    { name: 'Languages', items: ['Go', 'Rust', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'Bash'] },
-    { name: 'Technologies', items: ['React', 'FastAPI', 'PostgreSQL', 'Docker', 'Git', 'Linux'] },
-    { name: 'Infrastructure', items: ['GitHub Pages', 'Docker Compose', 'systemd', 'DNS', 'TLS', 'SMTP'] },
-    { name: 'Categories', items: ['Backend', 'Distributed Systems', 'Networking', 'Database Engineering', 'Software Architecture'] }
+    { name: 'Languages', items: ['Go', 'Rust', 'Python', 'JavaScript', 'SQL', 'Bash'] },
+    { name: 'Technologies', items: ['PostgreSQL', 'QUIC', 'FastAPI', 'React', 'TLS/PKI', 'MCP'] },
+    { name: 'Infrastructure', items: ['Linux', 'Docker', 'Git', 'Deployment Engineering', 'CI/CD', 'DNS & Networking'] },
+    { name: 'Skills', items: ['Systems Programming', 'Distributed Systems', 'Database Engineering', 'Protocol Design', 'Embedded Systems', 'Technical Leadership'] }
 ]
 
 const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
