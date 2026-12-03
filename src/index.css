@@ -7,7 +7,7 @@
 }
 
 body {
-    background-color: #121212;
+    background-color: #000;
     color: #ffffff;
     /* Set global text color to solid white */
     font-family: 'Libre Franklin', sans-serif;
@@ -50,6 +50,10 @@ p {
     margin-left: 280px;
     padding: 2rem;
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-color: #333 #000;
+    scrollbar-width: thin;
 }
 
 /* Headings and special font effects */

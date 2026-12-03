@@ -12,7 +12,7 @@ export default function Sidebar({ onMain = false, isOpen = false, onToggle }) {
                 {!onMain && (
                     <div className="sidebar-header">
                         <h1>Rudra Sen Mallik</h1>
-                        <p>Backend Developer & Software Engineer</p>
+                        <p>Software Engineer</p>
                     </div>
                 )}
 
@@ -23,7 +23,6 @@ export default function Sidebar({ onMain = false, isOpen = false, onToggle }) {
                     <NavLink to="/experience" onClick={onToggle}>Experience</NavLink>
                     <NavLink to="/education" onClick={onToggle}>Education</NavLink>
                     <NavLink to="/projects" onClick={onToggle}>Projects</NavLink>
-                    <NavLink to="/contact" onClick={onToggle}>Contact</NavLink>
                 </div>
 
                 <a href="assets/resume.pdf" download className="resume-btn">

@@ -8,12 +8,24 @@ const skillGroups = [
     { name: 'Skills', items: ['Technical Leadership', 'Communication', 'Documentation-Oriented Development', 'Distributed Engineering', 'Protocol Design', 'Embedded Systems'], split: true }
 ]
 
-const desktopPositions = [[175, 175], [425, 365], [685, 175], [1000, 300]]
-const compactPositions = [[170, 170], [470, 318], [170, 504], [470, 650]]
 const hubRadius = 64 * 1.1 * 1.1
 const expandedHubRadius = hubRadius * 1.2
 const leafRadius = 38 * 1.1 * 1.1 * 1.1
 const orbit = expandedHubRadius + leafRadius + 21.6
+
+function staggeredPositions(compact) {
+    const width = compact ? 704 : 1264
+    const height = compact ? 884 : 604
+    const reach = orbit + leafRadius + 8
+    const minX = -32 + reach
+    const maxX = -32 + width - reach
+    const minY = -32 + reach
+    const maxY = -32 + height - reach
+    const steps = compact
+        ? [[0, 0], [1, 1 / 3], [0, 2 / 3], [1, 1]]
+        : [[0, 0], [1 / 3, 1], [2 / 3, 0], [1, 1]]
+    return steps.map(([x, y]) => [minX + x * (maxX - minX), minY + y * (maxY - minY)])
+}
 
 function labelLines(label) {
     if (label === 'Documentation-Oriented Development') return ['Documentation', 'Oriented', 'Development']
@@ -78,7 +90,7 @@ function ExpandedStar({ name, items, position, split = false }) {
 }
 
 function SkillCanvas({ compact = false }) {
-    const positions = compact ? compactPositions : desktopPositions
+    const positions = staggeredPositions(compact)
     const viewBox = compact ? '-32 -32 704 884' : '-32 -32 1264 604'
     const [hovered, setHovered] = useState(null)
     const [focused, setFocused] = useState(null)
@@ -122,6 +134,44 @@ function SkillCanvas({ compact = false }) {
     )
 }
 
+function SkillsOverview() {
+    const [active, setActive] = useState(0)
+    const group = skillGroups[active]
+    return (
+        <div className="skills-overview">
+            <div className="skills-overview-hubs" role="group" aria-label="Skill categories">
+                {skillGroups.map((skillGroup, index) => (
+                    <button key={skillGroup.name} type="button" aria-pressed={active === index}
+                        onPointerEnter={(event) => {
+                            if (event.pointerType !== 'touch') setActive(index)
+                        }}
+                        onFocus={() => setActive(index)}
+                        onClick={() => setActive(index)}>
+                        {skillGroup.name}
+                    </button>
+                ))}
+            </div>
+            <section className="skills-overview-detail" aria-live="polite" aria-label={group.name}>
+                <h2>{group.name}</h2>
+                {group.split ? (
+                    <div className="skills-overview-split">
+                        <div>
+                            <h3 className="skill-soft">Soft skills</h3>
+                            <ul>{group.items.slice(0, 3).map((item) => <li key={item}>{item}</li>)}</ul>
+                        </div>
+                        <div>
+                            <h3 className="skill-hard">Hard skills</h3>
+                            <ul>{group.items.slice(3).map((item) => <li key={item}>{item}</li>)}</ul>
+                        </div>
+                    </div>
+                ) : (
+                    <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                )}
+            </section>
+        </div>
+    )
+}
+
 export default function Skills() {
     return (
         <section className="page-with-effects skills-page">
@@ -131,6 +181,7 @@ export default function Skills() {
                     <SkillCanvas />
                     <SkillCanvas compact />
                 </div>
+                <SkillsOverview />
             </div>
         </section>
     )

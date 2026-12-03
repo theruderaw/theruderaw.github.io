@@ -7,12 +7,38 @@ export default function Projects() {
                 <h1 className="page-header">Projects</h1>
 
                 <div className="projects-grid">
-                    {/* Project Card 1 */}
+                    {/* Active project */}
                     <div className="project-card">
                         <div className="project-card-header">
-                            <h2 className="project-title-text">Safety Monitoring Helmet</h2>
+                            <h2 className="project-title-text">
+                                <a href="https://github.com/theruderaw/EmberDB" target="_blank" rel="noopener noreferrer">EmberDB</a>
+                            </h2>
+                            <span className="project-badge">Active Project</span>
+                        </div>
+                        <p className="project-desc">
+                            Building a Redis-like key-value database in Rust to explore storage, network protocols, and reliable server behavior.
+                        </p>
+                        <ul className="project-bullets">
+                            <li>Implemented binary key-value storage with key expiration and atomic integer counters.</li>
+                            <li>Added a versioned TCP protocol, snapshot persistence, and isolated integration tests.</li>
+                        </ul>
+                        <div className="tech-chips">
+                            <span>Rust</span>
+                            <span>TCP</span>
+                            <span>Persistence</span>
+                            <span>Concurrency</span>
+                        </div>
+                    </div>
+
+                    {/* Capstone project */}
+                    <div className="project-card">
+                        <div className="project-card-header">
+                            <h2 className="project-title-text">
+                                <a href="https://github.com/theruderaw/Safety-and-Health-Monitoring-Helmet-for-Industrial-Workers" target="_blank" rel="noopener noreferrer">Safety Monitoring Helmet</a>
+                            </h2>
                             <span className="project-badge">Capstone Project</span>
                         </div>
+                        <p className="project-date">Completed Jun 2026</p>
                         <p className="project-desc">
                             Developed an IoT-enabled safety helmet featuring real-time heart rate monitoring, fall detection, and RFID-based user authentication.
                         </p>
@@ -26,27 +52,6 @@ export default function Projects() {
                             <span>WebSockets</span>
                             <span>ReactJS</span>
                             <span>Tailwind CSS</span>
-                        </div>
-                    </div>
-
-                    {/* Project Card 2 */}
-                    <div className="project-card">
-                        <div className="project-card-header">
-                            <h2 className="project-title-text">Movie Recommendation System</h2>
-                            <span className="project-badge">NLP / AIML</span>
-                        </div>
-                        <p className="project-desc">
-                            Built a recommendation engine using TF-IDF with bigrams over a comprehensive dataset of 35,000+ movies.
-                        </p>
-                        <ul className="project-bullets">
-                            <li>Developed modular training and storage scripts utilizing <strong>Scikit-Learn</strong>.</li>
-                            <li>Optimized recommendations via normalized linear functions and <strong>Cosine Similarity</strong>.</li>
-                        </ul>
-                        <div className="tech-chips">
-                            <span>NLP</span>
-                            <span>Scikit-Learn</span>
-                            <span>TF-IDF</span>
-                            <span>Python</span>
                         </div>
                     </div>
                 </div>

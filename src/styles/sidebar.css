@@ -5,7 +5,7 @@
     left: 0;
     width: 280px;
     height: 100vh;
-    background: #121212;
+    background: #000;
     /* Kept dark to match main layout */
     border-right: 1px solid rgba(255, 255, 255, 0.1);
     /* Subtle white crystalline divider */

@@ -57,6 +57,18 @@
     color: #ffffff;
 }
 
+.project-title-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 0.2em;
+}
+
+.project-title-text a:hover,
+.project-title-text a:focus-visible {
+    text-decoration-color: #fff;
+}
+
 .project-badge {
     font-family: 'Libre Franklin', sans-serif;
     font-size: 0.75rem;
@@ -71,6 +83,12 @@
     color: #a8a8ff;
     /* Your signature blue/purple highlight link style color */
     opacity: 1;
+}
+
+.project-date {
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.8rem;
 }
 
 /* Card Body Content */

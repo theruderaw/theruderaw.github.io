@@ -1,4 +1,16 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
+
+const initialLiveChance = 0.18
+
+function seedGrid(rows, cols, previousGrid = [], previousRows = 0, previousCols = 0) {
+    return Array.from({ length: rows }, (_, r) =>
+        Array.from({ length: cols }, (_, c) =>
+            r < previousRows && c < previousCols
+                ? previousGrid[r][c]
+                : Math.random() < initialLiveChance ? 1.0 : 0.0
+        )
+    )
+}
 
 export default function GameOfLifeBackground() {
     const canvasRef = useRef(null)
@@ -22,15 +34,16 @@ export default function GameOfLifeBackground() {
 
         const resize = () => {
             if (isDestroyed) return
+            const previousGrid = grid
+            const previousRows = rows
+            const previousCols = cols
             canvas.width = window.innerWidth
             canvas.height = window.innerHeight
             cols = Math.ceil(canvas.width / cellSize)
             rows = Math.ceil(canvas.height / cellSize)
-            
-            // Generate initial random cells
-            grid = Array(rows).fill(null).map(() => 
-                Array(cols).fill(null).map(() => Math.random() > 0.88 ? 1.0 : 0.0)
-            )
+
+            // Keep the current generation when the viewport changes.
+            grid = seedGrid(rows, cols, previousGrid, previousRows, previousCols)
         }
 
         window.addEventListener('resize', resize)
@@ -86,10 +99,11 @@ export default function GameOfLifeBackground() {
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < cols; c++) {
                     const val = grid[r][c]
-                    if (val > 0) {
-                        ctx.fillStyle = `rgba(216, 216, 255, ${val * 0.05})`
-                        ctx.fillRect(c * cellSize + 1, r * cellSize + 1, cellSize - 2, cellSize - 2)
-                    }
+                    if (val <= 0) continue
+                    ctx.fillStyle = `rgba(255, 255, 255, ${val * 0.32})`
+                    ctx.beginPath()
+                    ctx.arc(c * cellSize + cellSize / 2, r * cellSize + cellSize / 2, 1.35, 0, Math.PI * 2)
+                    ctx.fill()
                 }
             }
         }
@@ -106,7 +120,7 @@ export default function GameOfLifeBackground() {
 
         animationFrameId = requestAnimationFrame(loop)
 
-        // Mouse interaction: Spawn clusters of active cells
+        // Cursor interaction: Spawn clusters of active cells
         const handleInteraction = (e) => {
             if (isDestroyed) return
             const x = e.clientX
@@ -134,9 +148,7 @@ export default function GameOfLifeBackground() {
             if (action === 'clear') {
                 grid = Array(rows).fill(null).map(() => Array(cols).fill(0))
             } else if (action === 'reset') {
-                grid = Array(rows).fill(null).map(() => 
-                    Array(cols).fill(null).map(() => Math.random() > 0.88 ? 1.0 : 0.0)
-                )
+                grid = seedGrid(rows, cols)
             } else if (action === 'pause') {
                 isPaused = true
             } else if (action === 'play') {
@@ -161,6 +173,7 @@ export default function GameOfLifeBackground() {
     return (
         <canvas
             ref={canvasRef}
+            aria-hidden="true"
             style={{
                 position: 'fixed',
                 top: 0,

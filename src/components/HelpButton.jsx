@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import '../styles/help.css'
 
 export default function HelpButton() {
@@ -23,7 +23,7 @@ export default function HelpButton() {
             <div className={`help-modal ${isOpen ? 'open' : ''}`}>
                 <h4><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" target="_blank" rel="noopener noreferrer" className="gol-link">Conway's Game of Life</a></h4>
                 <p>
-                    The background runs a cellular automaton simulation. Move or click your cursor across the page to seed new active cell colonies!
+                    The background runs a cellular automaton simulation. Move or click your cursor across the page to seed new active cell colonies.
                 </p>
                 <div className="help-controls">
                     {isPaused ? (

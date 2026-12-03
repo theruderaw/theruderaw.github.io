@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-
 export default function About() {
     return (
         <section className="page-with-effects">
@@ -14,10 +12,9 @@ export default function About() {
                     I enjoy understanding how software works at a fundamental level and building systems with an emphasis on correctness, reliability, and simplicity. Outside of my professional work, I explore database internals, network protocols, and self-hosted infrastructure through personal projects.
                 </p>
 
-                {/* Clean, semantic button route link */}
-                <Link to="/contact" className="say-hi-btn">
+                <a href="mailto:theruderaw678@gmail.com" className="say-hi-btn">
                     Say Hi 👋
-                </Link>
+                </a>
             </div>
         </section>
     )

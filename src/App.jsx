@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import About from './pages/About'
 import Skills from './pages/Skills'
 import Experience from './pages/Experience'
 import Education from './pages/Education'
 import Projects from './pages/Projects'
-import Contact from './pages/Contact'
 import GameOfLifeBackground from './components/GameOfLifeBackground'
 import HelpButton from './components/HelpButton'
 
@@ -52,7 +51,7 @@ export default function App() {
                     <Route path="/experience" element={<Experience />} />
                     <Route path="/education" element={<Education />} />
                     <Route path="/projects" element={<Projects />} />
-                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/contact" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>
             <HelpButton />
