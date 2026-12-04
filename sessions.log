@@ -1,0 +1,6 @@
+session: active
+mode: guided
+completed: session initialized
+remaining: initial environment verification and provisioning
+handoff: transfer completed and remaining steps to a separate chat
+closure: deleting this file marks the session ended
