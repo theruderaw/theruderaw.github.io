@@ -137,7 +137,7 @@ def build_resume():
     ])
 
     section(story, "Education")
-    item(story, "B.Tech., Electronics and Communications Engineering", "Nov 2021 – May 2025", [
+    item(story, "B.Tech., Electronics and Communications Engineering", "Nov 2021 – May 2026", [
         "MIT World Peace University, Pune  |  CGPA: 7.56/10",
     ])
 

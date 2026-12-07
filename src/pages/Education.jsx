@@ -18,7 +18,7 @@ export default function Education() {
                             MIT World Peace University, Pune, MH
                         </a>
                     </p>
-                    <p className="date">Nov. 2021 – May 2025</p>
+                    <p className="date">Nov. 2021 – May 2026</p>
 
                     <ul>
                         <li><strong>CGPA:</strong> 7.56/10</li>
