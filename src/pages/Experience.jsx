@@ -7,9 +7,10 @@ const roles = [
         title: 'Software Engineer',
         dates: 'Sep 2026 – Present',
         highlights: [
-            'Design and improve software systems with a focus on reliability, clear interfaces, and maintainability.',
-            'Manage application data and database workflows to support consistent, dependable behavior.',
-            'Support development and deployment workflows through testing, automation, and operational improvements.'
+            'Serve as Lead Engineer on a software engineering project, overseeing technical direction, system architecture and engineering delivery.',
+            'Lead project organisation, sprint planning, task prioritisation, work allocation and delivery tracking.',
+            'Drive architectural decisions, code reviews, engineering standards and release readiness.',
+            'Contribute across multiple concurrent software projects, balancing engineering responsibilities, technical assessments and delivery priorities.'
         ]
     },
     {

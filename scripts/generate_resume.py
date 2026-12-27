@@ -15,9 +15,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "assets" / "resume.pdf"
 FONT_DIR = Path("/usr/share/fonts/truetype/lato")
+REGULAR_FONT = FONT_DIR / "Lato-Regular.ttf"
+BOLD_FONT = FONT_DIR / "Lato-Bold.ttf"
+if not REGULAR_FONT.exists() or not BOLD_FONT.exists():
+    REGULAR_FONT = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf")
+    BOLD_FONT = Path("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf")
 
-pdfmetrics.registerFont(TTFont("Lato", str(FONT_DIR / "Lato-Regular.ttf")))
-pdfmetrics.registerFont(TTFont("Lato-Bold", str(FONT_DIR / "Lato-Bold.ttf")))
+pdfmetrics.registerFont(TTFont("Lato", str(REGULAR_FONT)))
+pdfmetrics.registerFont(TTFont("Lato-Bold", str(BOLD_FONT)))
 pdfmetrics.registerFontFamily("Lato", normal="Lato", bold="Lato-Bold")
 
 INK = colors.HexColor("#18212A")
@@ -116,9 +121,10 @@ def build_resume():
 
     section(story, "Professional Experience")
     item(story, "Software Engineer  |  366Pi", "Sep 2026 – Present", [
-        "Design and improve software systems with a focus on reliability, clear interfaces, and maintainability.",
-        "Manage application data and database workflows to support consistent, dependable behavior.",
-        "Support development and deployment workflows through testing, automation, and operational improvements.",
+        "Serve as Lead Engineer on a software engineering project, overseeing technical direction, system architecture and engineering delivery.",
+        "Lead project organisation, sprint planning, task prioritisation, work allocation and delivery tracking.",
+        "Drive architectural decisions, code reviews, engineering standards and release readiness.",
+        "Contribute across multiple concurrent software projects, balancing engineering responsibilities, technical assessments and delivery priorities.",
     ])
     item(story, "Backend Developer Intern  |  CodeMischief Coding Solutions", "Feb 2024 – Jun 2024", [
         "Built FastAPI and PostgreSQL backends for CRM and ERP workflows.",
