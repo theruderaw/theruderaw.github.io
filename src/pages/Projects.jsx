@@ -30,6 +30,28 @@ export default function Projects() {
                         </div>
                     </div>
 
+                    {/* Planned project */}
+                    <div className="project-card">
+                        <div className="project-card-header">
+                            <h2 className="project-title-text">
+                                <a href="https://github.com/theruderaw/kartr" target="_blank" rel="noopener noreferrer">Kartr</a>
+                            </h2>
+                            <span className="project-badge">Planned Project</span>
+                        </div>
+                        <p className="project-desc">
+                            A planned self-hosted, model-independent execution platform in Python, designed to build on EmberDB. Orchestration is one intended use case.
+                        </p>
+                        <ul className="project-bullets">
+                            <li>Exploring explicit operation definitions and application-enforced permissions.</li>
+                            <li>Planned persistent state and auditable execution, with separation of skills, documentation and execution.</li>
+                        </ul>
+                        <div className="tech-chips">
+                            <span>Python</span>
+                            <span>Orchestration</span>
+                            <span>Self-hosted</span>
+                        </div>
+                    </div>
+
                     {/* Capstone project */}
                     <div className="project-card">
                         <div className="project-card-header">

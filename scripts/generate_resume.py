@@ -137,6 +137,10 @@ def build_resume():
         "Building a Redis-like key-value database in Rust with binary storage, key expiration, and atomic counters.",
         "Implemented a versioned TCP protocol, snapshot persistence, and isolated integration tests.",
     ])
+    item(story, '<link href="https://github.com/theruderaw/kartr" color="#204F79">Kartr</link>  |  Planned project', "Architecture exploration", [
+        "Planned self-hosted, model-independent Python execution platform built around EmberDB, with orchestration as one use case.",
+        "Exploring explicit operations, application-enforced permissions, persistent state and auditable execution.",
+    ])
     item(story, '<link href="https://github.com/theruderaw/Safety-and-Health-Monitoring-Helmet-for-Industrial-Workers" color="#204F79">Safety Monitoring Helmet</link>  |  Capstone project', "Completed Jun 2026", [
         "Built an IoT safety helmet with heart-rate monitoring, fall detection, and RFID authentication.",
         "Developed a FastAPI and PostgreSQL backend with WebSockets and a React dashboard.",
