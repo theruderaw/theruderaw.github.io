@@ -7,6 +7,31 @@ export default function Projects() {
                 <h1 className="page-header">Projects</h1>
 
                 <div className="projects-grid">
+                    {/* Capstone project */}
+                    <div className="project-card">
+                        <div className="project-card-header">
+                            <h2 className="project-title-text">
+                                <a href="https://github.com/theruderaw/Safety-and-Health-Monitoring-Helmet-for-Industrial-Workers" target="_blank" rel="noopener noreferrer">Safety Monitoring Helmet</a>
+                            </h2>
+                            <span className="project-badge">Capstone Project</span>
+                        </div>
+                        <p className="project-date">Completed Jun 2026</p>
+                        <p className="project-desc">
+                            Developed an IoT-enabled safety helmet featuring real-time heart rate monitoring, fall detection, and RFID-based user authentication.
+                        </p>
+                        <ul className="project-bullets">
+                            <li>Built server architecture using <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, implementing <strong>WebSockets</strong>.</li>
+                            <li>Designed a responsive monitoring dashboard using <strong>ReactJS</strong> and <strong>Tailwind CSS</strong>.</li>
+                        </ul>
+                        <div className="tech-chips">
+                            <span>IoT</span>
+                            <span>FastAPI</span>
+                            <span>WebSockets</span>
+                            <span>ReactJS</span>
+                            <span>Tailwind CSS</span>
+                        </div>
+                    </div>
+
                     {/* Active project */}
                     <div className="project-card">
                         <div className="project-card-header">
@@ -49,31 +74,6 @@ export default function Projects() {
                             <span>Python</span>
                             <span>Orchestration</span>
                             <span>Self-hosted</span>
-                        </div>
-                    </div>
-
-                    {/* Capstone project */}
-                    <div className="project-card">
-                        <div className="project-card-header">
-                            <h2 className="project-title-text">
-                                <a href="https://github.com/theruderaw/Safety-and-Health-Monitoring-Helmet-for-Industrial-Workers" target="_blank" rel="noopener noreferrer">Safety Monitoring Helmet</a>
-                            </h2>
-                            <span className="project-badge">Capstone Project</span>
-                        </div>
-                        <p className="project-date">Completed Jun 2026</p>
-                        <p className="project-desc">
-                            Developed an IoT-enabled safety helmet featuring real-time heart rate monitoring, fall detection, and RFID-based user authentication.
-                        </p>
-                        <ul className="project-bullets">
-                            <li>Built server architecture using <strong>FastAPI</strong> and <strong>PostgreSQL</strong>, implementing <strong>WebSockets</strong>.</li>
-                            <li>Designed a responsive monitoring dashboard using <strong>ReactJS</strong> and <strong>Tailwind CSS</strong>.</li>
-                        </ul>
-                        <div className="tech-chips">
-                            <span>IoT</span>
-                            <span>FastAPI</span>
-                            <span>WebSockets</span>
-                            <span>ReactJS</span>
-                            <span>Tailwind CSS</span>
                         </div>
                     </div>
                 </div>
